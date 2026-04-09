@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ألعاب نافس التعليمية - اللغة العربية | إعداد المعلمة فضيلة الخضير</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* لمنع تحديد النصوص أثناء اللعب */
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(145deg, #f9f3e6 0%, #ffe6c9 100%);
+            min-height: 100vh;
+            padding: 0 20px 30px 20px;
+            color: #2d3e50;
+            position: relative;
+        }
+
+        /* الشريط المتحرك البارز لاسم المعلمة */
+        .teacher-bar {
+            background: linear-gradient(90deg, #ff6b6b, #f9ca24, #6ab04c, #eb4d4b);
+            background-size: 300% 100%;
+            animation: gradientMove 6s ease infinite, slideDown 0.5s ease-out;
+            padding: 12px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .teacher-bar-content {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            letter-spacing: 1px;
+            display: inline-block;
+            animation: pulseText 1.5s infinite;
+        }
+
+        @keyframes pulseText {
+            0% { transform: scale(1); text-shadow: 2px 2px 4px rgba(0,0,0,0.3);}
+            50% { transform: scale(1.05); text-shadow: 4px 4px 8px rgba(0,0,0,0.4);}
+            100% { transform: scale(1); text-shadow: 2px 2px 4px rgba(0,0,0,0.3);}
+        }
+
+        /* الحاوية الرئيسية */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* الهيدر الرائع */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 248, 225, 0.9);
+            border-radius: 80px;
+            padding: 25px 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(2px);
+            border: 2px solid #ffd966;
+        }
+
+        .hero h1 {
+            font-size: 2.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c44900, #f9a26c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #7b5a3b;
+            font-weight: 500;
+            margin-top: 10px;
+            background: #fff0db;
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 40px;
+        }
+
+        /* شبكة الألعاب */
+        .games-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        /* بطاقة اللعبة */
+        .game-card {
+            flex: 1;
+            min-width: 320px;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            border: 1px solid rgba(255, 215, 150, 0.7);
+        }
+
+        .game-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-header {
+            padding: 20px 20px 15px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            background: linear-gradient(120deg, #f7b05e, #f57c3a);
+            border-bottom: 4px solid #ffd966;
+        }
+
+        .game-content {
+            padding: 20px 25px 25px;
+        }
+
+        .question-area {
+            background: #fffaf2;
+            border-radius: 36px;
+            padding: 20px 15px;
+            margin-bottom: 20px;
+            box-shadow: inset 0 0 0 2px #ffe1aa, 0 8px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #a55310;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .opt-btn {
+            background: #fef3e2;
+            border: 2px solid #ffcd94;
+            border-radius: 60px;
+            padding: 12px 15px;
+            font-size: 1.2rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            text-align: center;
+            color: #5e3a22;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* تأثير الاهتزاز للخطأ */
+        .shake {
+            animation: shakeAnim 0.3s ease-in-out 0s 2;
+        }
+
+        @keyframes shakeAnim {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* تأثير القفز للصواب */
+        .jump {
+            animation: jumpAnim 0.4s ease-out;
+        }
+
+        @keyframes jumpAnim {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .opt-btn:hover:not(.disabled-opt) {
+            background: #ffe3bf;
+            border-color: #f29b45;
+            transform: scale(1.02);
+        }
+
+        .opt-btn.correct-highlight {
+            background: #a3e0a3;
+            border-color: #2e7d32;
+            color: #1b5e1f;
+        }
+
+        .opt-btn.wrong-highlight {
+            background: #f4acb7;
+            border-color: #c7362b;
+            color: #7a2e2a;
+            text-decoration: line-through;
+        }
+
+        .disabled-opt {
+            opacity: 0.7;
+            cursor: default;
+        }
+
+        .feedback {
+            background: #ffefcf;
+            border-radius: 40px;
+            padding: 10px 15px;
+            margin: 10px 0;
+            font-weight: 500;
+            text-align: center;
+            font-size: 1rem;
+            color: #74562e;
+            border-right: 8px solid #f5b042;
+            transition: 0.2s;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            background: #f1e5d4;
+            padding: 8px 15px;
+            border-radius: 50px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .score-text {
+            font-size: 1.2rem;
+            background: #f7b05e;
+            padding: 4px 15px;
+            border-radius: 40px;
+            color: white;
+        }
+
+        .question-counter {
+            font-size: 1rem;
+            background: #fff0d6;
+            padding: 4px 12px;
+            border-radius: 30px;
+        }
+
+        .game-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        .btn {
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff0e0;
+            color: #b45f2b;
+            border: 1px solid #ffc489;
+        }
+
+        .btn-primary {
+            background: #ff9f4a;
+            color: white;
+            box-shadow: 0 5px 0 #b45a1c;
+        }
+
+        .btn-primary:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b45a1c;
+        }
+
+        .btn-reset {
+            background: #e9cfaa;
+            color: #7a4316;
+        }
+
+        .finish-message {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            background: #d9e6b3;
+            padding: 12px;
+            border-radius: 50px;
+            margin-top: 15px;
+            color: #446d1c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-weight: 500;
+            color: #a57248;
+            background: #fff6e8;
+            width: fit-content;
+            margin-inline: auto;
+            padding: 12px 28px;
+            border-radius: 60px;
+        }
+
+        @media (max-width: 750px) {
+            .hero h1 { font-size: 1.8rem; }
+            .question-text { font-size: 1.3rem; }
+            .opt-btn { font-size: 1rem; }
+            .game-card { min-width: 280px; }
+            .teacher-bar-content { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- شريط المعلمة المتحرك البارز -->
+<div class="teacher-bar">
+    <div class="teacher-bar-content">
+        🧕🏻 إعداد المعلمة: فضيلة الخضير ✨
+    </div>
+</div>
+
+<div class="main-container">
+    <div class="hero">
+        <h1>🎮 ألعاب نافس التفاعلية 🎯</h1>
+        <p>لغة العربية ممتعة للصفوف الثالث – السادس | تدريبات على مهارات نافس</p>
+        <p style="font-size:0.9rem; margin-top:8px;">⭐ اختر الإجابة الصحيحة، نظّم الجملة، وتعلّم بذكاء ⭐</p>
+    </div>
+
+    <div class="games-grid">
+        <!-- اللعبة الأولى: معركة الهمزات -->
+        <div class="game-card" id="game1Card">
+            <div class="card-header">
+                <span>📝</span> مَعركة الهمزات
+            </div>
+            <div class="game-content">
+                <div class="score-board">
+                    <span class="score-text" id="game1ScoreDisplay">0 / 5</span>
+                    <span class="question-counter" id="game1Counter">السؤال 1 من 5</span>
+                </div>
+                <div class="question-area">
+                    <div class="question-text" id="game1Question">اختر الكلمة الصحيحة</div>
+                </div>
+                <div class="options" id="game1Options"></div>
+                <div class="feedback" id="game1Feedback">✨ اختر الإجابة ثم انتقل للسؤال التالي</div>
+                <div class="game-actions">
+                    <button class="btn btn-primary" id="game1NextBtn">➡ التالي</button>
+                    <button class="btn btn-reset" id="game1ResetBtn">🔄 إعادة اللعبة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- اللعبة الثانية: كنز المرادفات والأضداد -->
+        <div class="game-card" id="game2Card">
+            <div class="card-header">
+                <span>📖</span> كنز المرادفات & الأضداد
+            </div>
+            <div class="game-content">
+                <div class="score-board">
+                    <span class="score-text" id="game2ScoreDisplay">0 / 5</span>
+                    <span class="question-counter" id="game2Counter">السؤال 1 من 5</span>
+                </div>
+                <div class="question-area">
+                    <div class="question-text" id="game2Question"></div>
+                </div>
+                <div class="options" id="game2Options"></div>
+                <div class="feedback" id="game2Feedback">✨ اختر المرادف أو الضد المناسب</div>
+                <div class="game-actions">
+                    <button class="btn btn-primary" id="game2NextBtn">➡ التالي</button>
+                    <button class="btn btn-reset" id="game2ResetBtn">🔄 إعادة اللعبة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- اللعبة الثالثة: رتب الجملة -->
+        <div class="game-card" id="game3Card">
+            <div class="card-header">
+                <span>🧩</span> رتِّب الجملة بذكاء
+            </div>
+            <div class="game-content">
+                <div class="score-board">
+                    <span class="score-text" id="game3ScoreDisplay">0 / 5</span>
+                    <span class="question-counter" id="game3Counter">السؤال 1 من 5</span>
+                </div>
+                <div class="question-area">
+                    <div class="question-text" id="game3Question"></div>
+                </div>
+                <div class="options" id="game3Options"></div>
+                <div class="feedback" id="game3Feedback">🎯 اختر الترتيب الصحيح للجملة</div>
+                <div class="game-actions">
+                    <button class="btn btn-primary" id="game3NextBtn">➡ التالي</button>
+                    <button class="btn btn-reset" id="game3ResetBtn">🔄 إعادة اللعبة</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        🏆 تحدَّ نفسك واحصل على 5/5 في كل لعبة 🏆 | تدريبات مستوحاة من مهارات نافس
+    </footer>
+</div>
+
+<script>
+    // ======================= اللعبة الأولى : الهمزات =======================
+    const game1Data = [
+        { text: "اختر الكلمة الصحيحة: ( ..... ) الطلاب الدرس.", options: ["بدأ", "بأدا", "بداء"], correct: 0, explanation: "الفعل الصحيح هو (بدأ) بهمزة على الألف." },
+        { text: "سأل المعلم الطالب ...... مفيداً.", options: ["سؤال", "سؤالاً", "سؤلا"], correct: 1, explanation: "الصواب (سؤالاً) بتنوين الفتح على همزة الألف." },
+        { text: "ي..... القمرُ الليلَ.", options: ["يضيء", "يضيئ", "يضئ"], correct: 0, explanation: "يضيء : همزة متوسطة على ياء صحيحة." },
+        { text: "........ بالخير تجده.", options: ["تفاءل", "تفائل", "تفأل"], correct: 0, explanation: "تفاءل بهمزة مد على ألف صحيحة." },
+        { text: "الجَزاء من جنس العمل. الكلمة الصحيحة هي:", options: ["الجزاء", "الجزأ", "الجازاء"], correct: 0, explanation: "الجزاء بهمزة متطرفة على ألف." }
+    ];
+
+    let game1State = {
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        finished: false,
+        total: game1Data.length
+    };
+
+    function renderGame1() {
+        const qObj = game1Data[game1State.currentIndex];
+        document.getElementById('game1Question').innerText = qObj.text;
+        const optionsDiv = document.getElementById('game1Options');
+        optionsDiv.innerHTML = '';
+        qObj.options.forEach((opt, idx) => {
+            const btn = document.createElement('div');
+            btn.classList.add('opt-btn');
+            btn.innerText = opt;
+            btn.dataset.optIndex = idx;
+            if (game1State.answered) btn.classList.add('disabled-opt');
+            btn.addEventListener('click', () => handleGame1Answer(idx, btn));
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('game1ScoreDisplay').innerText = `${game1State.score} / ${game1State.total}`;
+        document.getElementById('game1Counter').innerText = `السؤال ${game1State.currentIndex+1} من ${game1State.total}`;
+        if (game1State.finished) {
+            document.getElementById('game1Feedback').innerHTML = "🏁 أكملت اللعبة! اضغط 'إعادة اللعبة' للعب من جديد 🏁";
+            document.getElementById('game1NextBtn').disabled = true;
+        } else {
+            document.getElementById('game1NextBtn').disabled = false;
+        }
+    }
+
+    function handleGame1Answer(selectedIdx, btnElement) {
+        if (game1State.answered || game1State.finished) return;
+        const currentQ = game1Data[game1State.currentIndex];
+        const isCorrect = (selectedIdx === currentQ.correct);
+        const optionBtns = document.querySelectorAll('#game1Options .opt-btn');
+        
+        if (isCorrect) {
+            game1State.score++;
+            document.getElementById('game1Feedback').innerHTML = `✅ إجابة صحيحة! ${currentQ.explanation} 🎉`;
+            btnElement.classList.add('jump');
+            setTimeout(() => btnElement.classList.remove('jump'), 400);
+        } else {
+            document.getElementById('game1Feedback').innerHTML = `❌ إجابة خاطئة. الإجابة الصحيحة هي: "${currentQ.options[currentQ.correct]}" . ${currentQ.explanation}`;
+            btnElement.classList.add('shake');
+            setTimeout(() => btnElement.classList.remove('shake'), 400);
+        }
+        
+        optionBtns.forEach((btn, idx) => {
+            btn.classList.add('disabled-opt');
+            if (idx === currentQ.correct) btn.classList.add('correct-highlight');
+            if (idx === selectedIdx && idx !== currentQ.correct) btn.classList.add('wrong-highlight');
+        });
+        game1State.answered = true;
+        document.getElementById('game1ScoreDisplay').innerText = `${game1State.score} / ${game1State.total}`;
+        if (game1State.currentIndex + 1 === game1State.total) {
+            game1State.finished = true;
+            document.getElementById('game1Feedback').innerHTML += `<br>🎉 انتهت اللعبة! نتيجتك ${game1State.score}/${game1State.total} 🎉`;
+            document.getElementById('game1NextBtn').disabled = true;
+        }
+    }
+
+    function nextGame1() {
+        if (game1State.finished) return;
+        if (!game1State.answered) {
+            document.getElementById('game1Feedback').innerHTML = "⚠️ يرجى اختيار إجابة أولاً قبل الانتقال! ⚠️";
+            return;
+        }
+        if (game1State.currentIndex + 1 < game1State.total) {
+            game1State.currentIndex++;
+            game1State.answered = false;
+            renderGame1();
+            document.getElementById('game1Feedback').innerHTML = "✨ اختر الإجابة الصحيحة ✨";
+        } else {
+            if (!game1State.finished) {
+                game1State.finished = true;
+                renderGame1();
+                document.getElementById('game1Feedback').innerHTML = `🎉 رائع! أكملت كل الأسئلة. نتيجتك ${game1State.score}/${game1State.total} 🎉`;
+            }
+        }
+    }
+
+    function resetGame1() {
+        game1State = {
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            finished: false,
+            total: game1Data.length
+        };
+        renderGame1();
+        document.getElementById('game1Feedback').innerHTML = "✨ تم إعادة اللعبة! حظاً موفقاً ✨";
+        document.getElementById('game1NextBtn').disabled = false;
+    }
+
+    // ======================= اللعبة الثانية : مرادفات وأضداد =======================
+    const game2Data = [
+        { text: "مرادف كلمة 'كبير' :", options: ["ضخم", "صغير", "متوسط"], correct: 0, explanation: "كبير تعني ضخم." },
+        { text: "ضد كلمة 'قريب' :", options: ["بعيد", "قريب", "مجاور"], correct: 0, explanation: "ضد قريب هو بعيد." },
+        { text: "مرادف كلمة 'جميل' :", options: ["وسيم", "جميل", "رائع"], correct: 2, explanation: "جميل مرادفها رائع." },
+        { text: "ضد كلمة 'طويل' :", options: ["قصير", "طويل", "مرتفع"], correct: 0, explanation: "طويل ضدها قصير." },
+        { text: "مرادف كلمة 'صديق' :", options: ["رفيق", "عدو", "قريب"], correct: 0, explanation: "صديق مرادفها رفيق." }
+    ];
+
+    let game2State = {
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        finished: false,
+        total: game2Data.length
+    };
+
+    function renderGame2() {
+        const qObj = game2Data[game2State.currentIndex];
+        document.getElementById('game2Question').innerText = qObj.text;
+        const optionsDiv = document.getElementById('game2Options');
+        optionsDiv.innerHTML = '';
+        qObj.options.forEach((opt, idx) => {
+            const btn = document.createElement('div');
+            btn.classList.add('opt-btn');
+            btn.innerText = opt;
+            btn.dataset.optIndex = idx;
+            if (game2State.answered) btn.classList.add('disabled-opt');
+            btn.addEventListener('click', () => handleGame2Answer(idx, btn));
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('game2ScoreDisplay').innerText = `${game2State.score} / ${game2State.total}`;
+        document.getElementById('game2Counter').innerText = `السؤال ${game2State.currentIndex+1} من ${game2State.total}`;
+        if (game2State.finished) {
+            document.getElementById('game2Feedback').innerHTML = "🏁 أكملت اللعبة! اضغط إعادة اللعبة للعب مرة أخرى 🏁";
+            document.getElementById('game2NextBtn').disabled = true;
+        } else {
+            document.getElementById('game2NextBtn').disabled = false;
+        }
+    }
+
+    function handleGame2Answer(selectedIdx, btnElement) {
+        if (game2State.answered || game2State.finished) return;
+        const currentQ = game2Data[game2State.currentIndex];
+        const isCorrect = (selectedIdx === currentQ.correct);
+        const optionBtns = document.querySelectorAll('#game2Options .opt-btn');
+        if (isCorrect) {
+            game2State.score++;
+            document.getElementById('game2Feedback').innerHTML = `✅ ممتاز! ${currentQ.explanation} 🌟`;
+            btnElement.classList.add('jump');
+            setTimeout(() => btnElement.classList.remove('jump'), 400);
+        } else {
+            document.getElementById('game2Feedback').innerHTML = `❌ إجابة غير صحيحة. الصواب: "${currentQ.options[currentQ.correct]}". ${currentQ.explanation}`;
+            btnElement.classList.add('shake');
+            setTimeout(() => btnElement.classList.remove('shake'), 400);
+        }
+        optionBtns.forEach((btn, idx) => {
+            btn.classList.add('disabled-opt');
+            if (idx === currentQ.correct) btn.classList.add('correct-highlight');
+            if (idx === selectedIdx && idx !== currentQ.correct) btn.classList.add('wrong-highlight');
+        });
+        game2State.answered = true;
+        document.getElementById('game2ScoreDisplay').innerText = `${game2State.score} / ${game2State.total}`;
+        if (game2State.currentIndex + 1 === game2State.total) {
+            game2State.finished = true;
+            document.getElementById('game2Feedback').innerHTML += `<br>🎉 ختام موفق! نتيجتك ${game2State.score}/${game2State.total} 🎉`;
+            document.getElementById('game2NextBtn').disabled = true;
+        }
+    }
+
+    function nextGame2() {
+        if (game2State.finished) return;
+        if (!game2State.answered) {
+            document.getElementById('game2Feedback').innerHTML = "⚠️ اختر إجابة أولاً ثم انتقل! ⚠️";
+            return;
+        }
+        if (game2State.currentIndex + 1 < game2State.total) {
+            game2State.currentIndex++;
+            game2State.answered = false;
+            renderGame2();
+            document.getElementById('game2Feedback').innerHTML = "📚 فكّر واختر الإجابة الصحيحة 📚";
+        } else {
+            if (!game2State.finished) {
+                game2State.finished = true;
+                renderGame2();
+                document.getElementById('game2Feedback').innerHTML = `🏆 أحسنت! أتممت جميع الأسئلة. نتيجتك ${game2State.score}/${game2State.total} 🏆`;
+            }
+        }
+    }
+
+    function resetGame2() {
+        game2State = {
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            finished: false,
+            total: game2Data.length
+        };
+        renderGame2();
+        document.getElementById('game2Feedback').innerHTML = "✨ إعادة تشغيل! استعد للمزيد ✨";
+        document.getElementById('game2NextBtn').disabled = false;
+    }
+
+    // ======================= اللعبة الثالثة : ترتيب الجملة =======================
+    const game3Data = [
+        { text: "رتب الكلمات: (السماء - في - الطائرة - تحلق)", options: ["تحلق الطائرة في السماء", "الطائرة تحلق السماء في", "السماء في الطائرة تحلق"], correct: 0, explanation: "الجملة الصحيحة: تحلق الطائرة في السماء." },
+        { text: "رتب الكلمات: (يحب - محمد - القراءة)", options: ["يحب القراءة محمد", "محمد يحب القراءة", "القراءة يحب محمد"], correct: 1, explanation: "محمد يحب القراءة (فاعل + فعل + مفعول)." },
+        { text: "رتب الكلمات: (أكلت - تفاحة - سارة)", options: ["أكلت سارة تفاحة", "تفاحة أكلت سارة", "سارة تفاحة أكلت"], correct: 0, explanation: "أكلت سارة تفاحة ترتيب سليم." },
+        { text: "رتب الكلمات: (إلى - يذهب - أبي - العمل)", options: ["يذهب أبي العمل إلى", "يذهب أبي إلى العمل", "إلى يذهب أبي العمل"], correct: 1, explanation: "يذهب أبي إلى العمل." },
+        { text: "رتب الكلمات: (الحديقة - لعبت - في - البنات)", options: ["لعبت البنات في الحديقة", "البنات في الحديقة لعبت", "في الحديقة لعبت البنات"], correct: 0, explanation: "لعبت البنات في الحديقة." }
+    ];
+
+    let game3State = {
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        finished: false,
+        total: game3Data.length
+    };
+
+    function renderGame3() {
+        const qObj = game3Data[game3State.currentIndex];
+        document.getElementById('game3Question').innerHTML = `🧩 ${qObj.text} 🧩`;
+        const optionsDiv = document.getElementById('game3Options');
+        optionsDiv.innerHTML = '';
+        qObj.options.forEach((opt, idx) => {
+            const btn = document.createElement('div');
+            btn.classList.add('opt-btn');
+            btn.innerText = opt;
+            btn.dataset.optIndex = idx;
+            if (game3State.answered) btn.classList.add('disabled-opt');
+            btn.addEventListener('click', () => handleGame3Answer(idx, btn));
+            optionsDiv.appendChild(btn);
+        });
+        document.getElementById('game3ScoreDisplay').innerText = `${game3State.score} / ${game3State.total}`;
+        document.getElementById('game3Counter').innerText = `السؤال ${game3State.currentIndex+1} من ${game3State.total}`;
+        if (game3State.finished) {
+            document.getElementById('game3Feedback').innerHTML = "🏁 اللعبة منتهية! أعد التشغيل للعب مجدداً 🏁";
+            document.getElementById('game3NextBtn').disabled = true;
+        } else {
+            document.getElementById('game3NextBtn').disabled = false;
+        }
+    }
+
+    function handleGame3Answer(selectedIdx, btnElement) {
+        if (game3State.answered || game3State.finished) return;
+        const currentQ = game3Data[game3State.currentIndex];
+        const isCorrect = (selectedIdx === currentQ.correct);
+        const optionBtns = document.querySelectorAll('#game3Options .opt-btn');
+        if (isCorrect) {
+            game3State.score++;
+            document.getElementById('game3Feedback').innerHTML = `✅ ترتيب رائع! ${currentQ.explanation} 🧩🎉`;
+            btnElement.classList.add('jump');
+            setTimeout(() => btnElement.classList.remove('jump'), 400);
+        } else {
+            document.getElementById('game3Feedback').innerHTML = `❌ ترتيب خاطئ. الترتيب الصحيح: "${currentQ.options[currentQ.correct]}". ${currentQ.explanation}`;
+            btnElement.classList.add('shake');
+            setTimeout(() => btnElement.classList.remove('shake'), 400);
+        }
+        optionBtns.forEach((btn, idx) => {
+            btn.classList.add('disabled-opt');
+            if (idx === currentQ.correct) btn.classList.add('correct-highlight');
+            if (idx === selectedIdx && idx !== currentQ.correct) btn.classList.add('wrong-highlight');
+        });
+        game3State.answered = true;
+        document.getElementById('game3ScoreDisplay').innerText = `${game3State.score} / ${game3State.total}`;
+        if (game3State.currentIndex + 1 === game3State.total) {
+            game3State.finished = true;
+            document.getElementById('game3Feedback').innerHTML += `<br>🎊 نهاية ممتعة! مجموع نقاطك ${game3State.score}/${game3State.total} 🎊`;
+            document.getElementById('game3NextBtn').disabled = true;
+        }
+    }
+
+    function nextGame3() {
+        if (game3State.finished) return;
+        if (!game3State.answered) {
+            document.getElementById('game3Feedback').innerHTML = "⚠️ عليك اختيار ترتيب قبل الانتقال! ⚠️";
+            return;
+        }
+        if (game3State.currentIndex + 1 < game3State.total) {
+            game3State.currentIndex++;
+            game3State.answered = false;
+            renderGame3();
+            document.getElementById('game3Feedback').innerHTML = "🔤 رتب الجملة التالية بذكاء 🔤";
+        } else {
+            if (!game3State.finished) {
+                game3State.finished = true;
+                renderGame3();
+                document.getElementById('game3Feedback').innerHTML = `🏅 مذهل! أكملت التحدي كاملاً. نتيجتك ${game3State.score}/${game3State.total} 🏅`;
+            }
+        }
+    }
+
+    function resetGame3() {
+        game3State = {
+            currentIndex: 0,
+            score: 0,
+            answered: false,
+            finished: false,
+            total: game3Data.length
+        };
+        renderGame3();
+        document.getElementById('game3Feedback').innerHTML = "✨ إعادة تشغيل! حان وقت الإبداع ✨";
+        document.getElementById('game3NextBtn').disabled = false;
+    }
+
+    // ربط الأزرار
+    document.getElementById('game1NextBtn').addEventListener('click', nextGame1);
+    document.getElementById('game1ResetBtn').addEventListener('click', resetGame1);
+    document.getElementById('game2NextBtn').addEventListener('click', nextGame2);
+    document.getElementById('game2ResetBtn').addEventListener('click', resetGame2);
+    document.getElementById('game3NextBtn').addEventListener('click', nextGame3);
+    document.getElementById('game3ResetBtn').addEventListener('click', resetGame3);
+
+    // بدء الألعاب
+    renderGame1();
+    renderGame2();
+    renderGame3();
+</script>
+</body>
+</html>
